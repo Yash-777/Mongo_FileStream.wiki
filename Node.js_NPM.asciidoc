@@ -1,0 +1,55 @@
+#### Node.js & NPM
+
+_[Node.js®](https://nodejs.org/en/) is a JavaScript runtime built on Chrome's V8 JavaScript engine. Node.js uses an event-driven, non-blocking I/O 
+model that makes it lightweight and efficient. Node.js' package ecosystem, npm, is the largest ecosystem of open source libraries in the world.
+As an asynchronous event driven JavaScript runtime, Node is designed to build scalable network applications_
+
+Node Package Manager: Once you [install nodejs](https://docs.npmjs.com/getting-started/installing-node#installing-nodejs) you can access [**`npm`**](https://docs.npmjs.com/cli/install).
+
+* A [**`PACKAGE`**](https://docs.npmjs.com/how-npm-works/packages) is a folder containing a program described by a package.json file
+
+[`npm-install`](https://docs.npmjs.com/cli/install) « Install a package
+
+It will install all the listed dependencies in the local `node_modules folder` 
+(OR) in global mode (ie, with -g or --global appended to the command), it installs the current package context (ie, the current working directory) as a global package.
+By default, npm install will install all modules listed as dependencies in `package.json`.
+
+```javascript
+/* package.json */
+{
+  "name": "projectname", /* Sorry, name can no longer contain capital letters */
+  "version": "1.0.0",
+  "description": "functional overview of the project",
+  "main": "app.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies":{
+  	  "express":"*",
+	  "mongoose":"*"
+  },
+  "author": "Yashwanth M",
+  "license": "ISC"
+}
+
+/* Install dependent modules listed dependencies in package.json file « npm install */
+npm install -g express « In order to install the package globally
+
+npm install -S mongoose
+```
+
+
+* A module is anything that can be loaded with require() in a Node.js program. The following are all examples of things that can be loaded as modules:
+
+A folder with a package.json file containing a main field `like « "main": "app.js" is the main gate-way to our application`.
+
+```javascript
+var Busboy = require('busboy'); // 0.2.9
+var mongo = require('mongodb'); // 2.0.31
+var Grid = require('gridfs-stream'); // 1.1.1"
+var express = require('express'); // 4.12.3
+var app = express();
+var server = app.listen(7777);
+
+var myfiles = require('mylogicfile.js');
+```
